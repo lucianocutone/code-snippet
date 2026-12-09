@@ -70,6 +70,10 @@ npm run dev              # http://localhost:5173
 
 Build di produzione: `npm run build`.
 
+Test E2E Cypress (con il server di sviluppo avviato in un altro terminale):
+`npm run cy:open` per la modalità interattiva oppure `npm run cy:run` per
+eseguire i test in modalità headless.
+
 ## API
 
 Le rotte 🔒 richiedono `Authorization: Bearer <token>`. Base: `/wp-json`.

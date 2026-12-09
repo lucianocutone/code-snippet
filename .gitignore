@@ -16,6 +16,11 @@ coverage/
 debug.log
 .phpunit.cache/
 
+# Cypress output
+**/cypress/videos/
+**/cypress/screenshots/
+**/cypress/downloads/
+
 # Operating system and editors
 .DS_Store
 .idea/

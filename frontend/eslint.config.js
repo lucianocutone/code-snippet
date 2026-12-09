@@ -44,4 +44,14 @@ export default tseslint.config(
       globals: globals.node,
     },
   },
+  {
+    files: ["cypress/**/*.ts"],
+    languageOptions: {
+      globals: {
+        ...globals.mocha,
+        Cypress: "readonly",
+        cy: "readonly",
+      },
+    },
+  },
 );
