@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+dist/
+coverage/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# PHP / WordPress
+debug.log
+.phpunit.cache/
+
+# Operating system and editors
+.DS_Store
+.idea/
+.vscode/

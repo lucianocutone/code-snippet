@@ -1,0 +1,14 @@
+{
+  "name": "devvault/devvault-api",
+  "description": "Backend WordPress REST API per DevVault",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.1",
+    "phpoffice/phpspreadsheet": "^2.0",
+    "dompdf/dompdf": "^3.0"
+  },
+  "config": {
+    "optimize-autoloader": true
+  }
+}
