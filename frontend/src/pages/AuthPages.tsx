@@ -1,5 +1,14 @@
 import CodeIcon from "@mui/icons-material/Code";
-import { Alert, Box, Button, Link, Paper, Stack, TextField, Typography } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  Link,
+  Paper,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { errorMessage } from "../api/client";
@@ -7,14 +16,26 @@ import { useAuth } from "../context/AuthContext";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function AuthLayout({ title, children }: { title: string; children: ReactNode }) {
+function AuthLayout({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
   return (
-    <Box sx={{ minHeight: "100vh", display: "grid", placeItems: "center", p: 2 }}>
+    <Box
+      sx={{ minHeight: "100vh", display: "grid", placeItems: "center", p: 2 }}
+    >
       <Paper variant="outlined" sx={{ p: 4, width: "100%", maxWidth: 420 }}>
         <Stack alignItems="center" spacing={1} mb={3}>
           <CodeIcon color="primary" sx={{ fontSize: 40 }} />
-          <Typography variant="h4" fontWeight={800}>DevVault</Typography>
-          <Typography variant="subtitle1" color="text.secondary">{title}</Typography>
+          <Typography variant="h4" fontWeight={800}>
+            DevVault
+          </Typography>
+          <Typography variant="subtitle1" color="text.secondary">
+            {title}
+          </Typography>
         </Stack>
         {children}
       </Paper>
@@ -54,13 +75,32 @@ export function Login() {
     <AuthLayout title="Accedi al tuo account">
       <Stack component="form" spacing={2} onSubmit={submit} noValidate>
         {error && <Alert severity="error">{error}</Alert>}
-        <TextField label="Username o Email" value={username} onChange={(e) => setUsername(e.target.value)}
-          error={!!errors.username} helperText={errors.username} autoComplete="username" autoFocus />
-        <TextField label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-          error={!!errors.password} helperText={errors.password} autoComplete="current-password" />
-        <Button type="submit" variant="contained" size="large" disabled={busy}>Accedi</Button>
+        <TextField
+          label="Username o Email"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          error={!!errors.username}
+          helperText={errors.username}
+          autoComplete="username"
+          autoFocus
+        />
+        <TextField
+          label="Password"
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          error={!!errors.password}
+          helperText={errors.password}
+          autoComplete="current-password"
+        />
+        <Button type="submit" variant="contained" size="large" disabled={busy}>
+          Accedi
+        </Button>
         <Typography variant="body2" align="center">
-          Non hai un account? <Link component={RouterLink} to="/register">Registrati</Link>
+          Non hai un account?{" "}
+          <Link component={RouterLink} to="/register">
+            Registrati
+          </Link>
         </Typography>
       </Stack>
     </AuthLayout>
@@ -101,15 +141,41 @@ export function Register() {
     <AuthLayout title="Crea un account">
       <Stack component="form" spacing={2} onSubmit={submit} noValidate>
         {error && <Alert severity="error">{error}</Alert>}
-        <TextField label="Username" value={username} onChange={(e) => setUsername(e.target.value)}
-          error={!!errors.username} helperText={errors.username} autoComplete="username" autoFocus />
-        <TextField label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-          error={!!errors.email} helperText={errors.email} autoComplete="email" />
-        <TextField label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-          error={!!errors.password} helperText={errors.password} autoComplete="new-password" />
-        <Button type="submit" variant="contained" size="large" disabled={busy}>Registrati</Button>
+        <TextField
+          label="Username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          error={!!errors.username}
+          helperText={errors.username}
+          autoComplete="username"
+          autoFocus
+        />
+        <TextField
+          label="Email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          error={!!errors.email}
+          helperText={errors.email}
+          autoComplete="email"
+        />
+        <TextField
+          label="Password"
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          error={!!errors.password}
+          helperText={errors.password}
+          autoComplete="new-password"
+        />
+        <Button type="submit" variant="contained" size="large" disabled={busy}>
+          Registrati
+        </Button>
         <Typography variant="body2" align="center">
-          Hai già un account? <Link component={RouterLink} to="/login">Accedi</Link>
+          Hai già un account?{" "}
+          <Link component={RouterLink} to="/login">
+            Accedi
+          </Link>
         </Typography>
       </Stack>
     </AuthLayout>

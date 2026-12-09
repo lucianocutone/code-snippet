@@ -13,7 +13,8 @@ api.interceptors.request.use((config) => {
 });
 
 // Le chiamate di login/registrazione falliscono con 403/401 per credenziali errate: non devono causare redirect.
-const isCredentialCall = (url = "") => /\/jwt-auth\/v1\/token$/.test(url) || /\/auth\/register$/.test(url);
+const isCredentialCall = (url = "") =>
+  /\/jwt-auth\/v1\/token$/.test(url) || /\/auth\/register$/.test(url);
 
 api.interceptors.response.use(
   (r) => r,
@@ -23,7 +24,8 @@ api.interceptors.response.use(
     const jwtError = status === 403 && code.includes("jwt_auth");
     if ((status === 401 || jwtError) && !isCredentialCall(error.config?.url)) {
       localStorage.removeItem(TOKEN_KEY);
-      if (window.location.pathname !== "/login") window.location.assign("/login");
+      if (window.location.pathname !== "/login")
+        window.location.assign("/login");
     }
     return Promise.reject(error);
   },
@@ -31,10 +33,14 @@ api.interceptors.response.use(
 
 const stripHtml = (s: string) => s.replace(/<[^>]*>/g, "").trim();
 
-export const errorMessage = (e: unknown, fallback = "Si è verificato un errore"): string => {
+export const errorMessage = (
+  e: unknown,
+  fallback = "Si è verificato un errore",
+): string => {
   if (!axios.isAxiosError(e)) return fallback;
   const code = String(e.response?.data?.code ?? "");
-  if (/incorrect_password|invalid_username|invalid_email/.test(code)) return "Credenziali non valide";
+  if (/incorrect_password|invalid_username|invalid_email/.test(code))
+    return "Credenziali non valide";
   const msg = e.response?.data?.message;
   return typeof msg === "string" && msg ? stripHtml(msg) : fallback;
 };
@@ -87,19 +93,27 @@ export const filterParams = (f: Filters) => ({
 });
 
 /** Supporta sia `{ data: { token } }` sia `{ token }` (dipende dalla versione/configurazione di jwt-auth). */
-export async function requestToken(username: string, password: string): Promise<string> {
+export async function requestToken(
+  username: string,
+  password: string,
+): Promise<string> {
   const res = await api.post("/jwt-auth/v1/token", { username, password });
   const token = res.data?.data?.token ?? res.data?.token;
   if (!token) throw new Error("Token JWT non presente nella risposta");
   return token;
 }
 
-export async function downloadExport(format: "json" | "csv" | "xlsx" | "pdf", f: Filters) {
+export async function downloadExport(
+  format: "json" | "csv" | "xlsx" | "pdf",
+  f: Filters,
+) {
   const res = await api.get("/devvault/v1/snippets/export", {
     params: { format, ...filterParams(f) },
     responseType: "blob",
   });
-  const match = /filename="?([^";]+)"?/.exec(res.headers["content-disposition"] ?? "");
+  const match = /filename="?([^";]+)"?/.exec(
+    res.headers["content-disposition"] ?? "",
+  );
   const url = URL.createObjectURL(res.data);
   const a = document.createElement("a");
   a.href = url;

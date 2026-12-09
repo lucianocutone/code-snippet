@@ -1,5 +1,11 @@
 import { CssBaseline, ThemeProvider, type PaletteMode } from "@mui/material";
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { createAppTheme } from "../theme";
 
 interface ThemeState {
@@ -14,7 +20,9 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<PaletteMode>(() => {
     const saved = localStorage.getItem(KEY);
     if (saved === "light" || saved === "dark") return saved;
-    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
   });
 
   const value = useMemo(
@@ -43,6 +51,7 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
 
 export function useThemeMode() {
   const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error("useThemeMode deve essere usato dentro AppThemeProvider");
+  if (!ctx)
+    throw new Error("useThemeMode deve essere usato dentro AppThemeProvider");
   return ctx;
 }
