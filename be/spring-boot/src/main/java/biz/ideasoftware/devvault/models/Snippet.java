@@ -14,10 +14,15 @@ public class Snippet {
     String[] tags;
 
     // Necessario a Jackson per deserializzare le risposte di json-server
-    public Snippet() {
-    }
+    public Snippet() {}
 
-    public Snippet(String id, String title, String description, String code, String language, boolean isFavorite,
+    public Snippet(
+            String id,
+            String title,
+            String description,
+            String code,
+            String language,
+            boolean isFavorite,
             String[] tags) {
         this.id = id;
         this.title = title;

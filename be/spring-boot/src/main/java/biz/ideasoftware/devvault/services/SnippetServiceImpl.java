@@ -1,15 +1,13 @@
 package biz.ideasoftware.devvault.services;
 
-import java.util.Date;
-import java.util.List;
-import java.util.Optional;
-
-import org.springframework.stereotype.Service;
-import org.springframework.web.client.HttpClientErrorException;
-
 import biz.ideasoftware.devvault.interfaces.SnipperDao;
 import biz.ideasoftware.devvault.interfaces.SnippetInterface;
 import biz.ideasoftware.devvault.models.Snippet;
+import java.util.Date;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
 
 @Service
 public class SnippetServiceImpl implements SnippetInterface {
@@ -54,5 +52,4 @@ public class SnippetServiceImpl implements SnippetInterface {
     public boolean deleteSnippet(String id) {
         return snipperDao.deleteSnippet(id);
     }
-
 }

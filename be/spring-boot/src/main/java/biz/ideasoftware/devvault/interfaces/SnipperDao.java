@@ -1,8 +1,7 @@
 package biz.ideasoftware.devvault.interfaces;
 
-import java.util.List;
-
 import biz.ideasoftware.devvault.models.Snippet;
+import java.util.List;
 
 public interface SnipperDao {
 
@@ -15,5 +14,4 @@ public interface SnipperDao {
     Snippet updateSnippet(String id, Snippet snippet);
 
     boolean deleteSnippet(String id);
-
 }

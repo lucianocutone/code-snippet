@@ -267,5 +267,21 @@
       "updatedAt": "2026-12-18T11:47:14.286Z"
     }
   ],
+  "users": [
+    {
+      "id": "1",
+      "username": "luciano",
+      "email": "luciano@devvault.local",
+      "displayName": "Luciano Cutone",
+      "password": "$2y$10$WTpt15zPMGpBmmi3vpSTn.jTppILcPl/2JS8erxx6bjzlv4OZkVlq"
+    },
+    {
+      "id": "2",
+      "username": "maria",
+      "email": "maria@devvault.local",
+      "displayName": "Maria Rossi",
+      "password": "$2y$10$/ynF77TgE31uWfvVMzTN7erT7FnN/KfUCAdC/suxxRMxcsZt5bI9C"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

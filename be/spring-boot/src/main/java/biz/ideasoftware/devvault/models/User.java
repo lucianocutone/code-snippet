@@ -1,11 +1,17 @@
 package biz.ideasoftware.devvault.models;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class User {
 
     int id;
     String username;
     String email;
     String displayName;
+
+    // hash BCrypt: letto da db.json ma mai serializzato nelle risposte
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    String password;
 
     public int getId() {
         return id;
@@ -37,5 +43,13 @@ public class User {
 
     public void setDisplayName(String displayName) {
         this.displayName = displayName;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }
