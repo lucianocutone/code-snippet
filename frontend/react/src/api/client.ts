@@ -3,7 +3,7 @@ import axios from "axios";
 export const TOKEN_KEY = "devvault_token";
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_WP_BASE_URL ?? "http://localhost:8000/wp-json",
+  baseURL: import.meta.env.VITE_WP_BASE_URL ?? "http://localhost:8080/wp-json",
 });
 
 api.interceptors.request.use((config) => {

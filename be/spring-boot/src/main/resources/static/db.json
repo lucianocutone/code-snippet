@@ -1,0 +1,271 @@
+{
+  "snippets": [
+    {
+      "id": "1",
+      "title": "Debounce function",
+      "description": "Ritarda l'esecuzione di una funzione finché non smettono le chiamate ravvicinate.",
+      "code": "function debounce(fn, delay = 300) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}",
+      "language": "javascript",
+      "isFavorite": true,
+      "tags": [
+        "javascript",
+        "utility",
+        "performance"
+      ],
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Fetch con async/await",
+      "description": "Chiamata HTTP GET con gestione degli errori.",
+      "code": "async function getJson(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}",
+      "language": "javascript",
+      "isFavorite": false,
+      "tags": [
+        "javascript",
+        "http",
+        "async"
+      ],
+      "createdAt": "2026-12-02T10:15:00.000Z",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "REST Controller Spring Boot",
+      "description": "Controller base con endpoint GET per una lista di risorse.",
+      "code": "@RestController\n@RequestMapping(\"/api/snippets\")\npublic class SnippetController {\n\n    @Autowired\n    private SnippetService service;\n\n    @GetMapping\n    public List<Snippet> getAll() {\n        return service.findAll();\n    }\n}",
+      "language": "java",
+      "isFavorite": true,
+      "tags": [
+        "java",
+        "spring-boot",
+        "rest"
+      ],
+      "createdAt": "2026-12-03T11:30:00.000Z",
+      "updatedAt": "2026-12-03T11:30:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Stream filter e map",
+      "description": "Filtra una lista di stringhe e le trasforma in maiuscolo con Java Stream.",
+      "code": "List<String> result = names.stream()\n    .filter(n -> n.length() > 3)\n    .map(String::toUpperCase)\n    .collect(Collectors.toList());",
+      "language": "java",
+      "isFavorite": false,
+      "tags": [
+        "java",
+        "stream",
+        "collections"
+      ],
+      "createdAt": "2026-12-04T08:45:00.000Z",
+      "updatedAt": "2026-12-04T08:45:00.000Z"
+    },
+    {
+      "id": "5",
+      "title": "Leggere un file JSON",
+      "description": "Carica e parsifica un file JSON in Python.",
+      "code": "import json\n\nwith open('data.json', encoding='utf-8') as f:\n    data = json.load(f)",
+      "language": "python",
+      "isFavorite": false,
+      "tags": [
+        "python",
+        "file",
+        "json"
+      ],
+      "createdAt": "2026-12-05T14:00:00.000Z",
+      "updatedAt": "2026-12-05T14:00:00.000Z"
+    },
+    {
+      "id": "6",
+      "title": "List comprehension con condizione",
+      "description": "Crea una lista dei quadrati dei numeri pari.",
+      "code": "squares = [n ** 2 for n in range(20) if n % 2 == 0]",
+      "language": "python",
+      "isFavorite": true,
+      "tags": [
+        "python",
+        "list",
+        "basics"
+      ],
+      "createdAt": "2026-12-06T16:20:00.000Z",
+      "updatedAt": "2026-12-06T16:20:00.000Z"
+    },
+    {
+      "id": "7",
+      "title": "Centrare un elemento con Flexbox",
+      "description": "Centra orizzontalmente e verticalmente un contenuto.",
+      "code": ".container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 100vh;\n}",
+      "language": "css",
+      "isFavorite": false,
+      "tags": [
+        "css",
+        "flexbox",
+        "layout"
+      ],
+      "createdAt": "2026-12-07T09:10:00.000Z",
+      "updatedAt": "2026-12-07T09:10:00.000Z"
+    },
+    {
+      "id": "8",
+      "title": "Hook useLocalStorage",
+      "description": "Custom hook React che sincronizza lo stato con localStorage.",
+      "code": "function useLocalStorage(key, initial) {\n  const [value, setValue] = useState(() => {\n    const stored = localStorage.getItem(key);\n    return stored ? JSON.parse(stored) : initial;\n  });\n\n  useEffect(() => {\n    localStorage.setItem(key, JSON.stringify(value));\n  }, [key, value]);\n\n  return [value, setValue];\n}",
+      "language": "javascript",
+      "isFavorite": true,
+      "tags": [
+        "react",
+        "hooks",
+        "storage"
+      ],
+      "createdAt": "2026-12-08T12:00:00.000Z",
+      "updatedAt": "2026-12-08T12:00:00.000Z"
+    },
+    {
+      "id": "9",
+      "title": "Query con JOIN e GROUP BY",
+      "description": "Conta gli ordini per cliente.",
+      "code": "SELECT c.name, COUNT(o.id) AS total_orders\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.name\nORDER BY total_orders DESC;",
+      "language": "sql",
+      "isFavorite": false,
+      "tags": [
+        "sql",
+        "join",
+        "aggregate"
+      ],
+      "createdAt": "2026-12-09T15:30:00.000Z",
+      "updatedAt": "2026-12-09T15:30:00.000Z"
+    },
+    {
+      "id": "10",
+      "title": "Git: annulla ultimo commit",
+      "description": "Annulla l'ultimo commit mantenendo le modifiche nell'area di lavoro.",
+      "code": "git reset --soft HEAD~1",
+      "language": "bash",
+      "isFavorite": true,
+      "tags": [
+        "git",
+        "cli"
+      ],
+      "createdAt": "2026-12-10T17:45:00.000Z",
+      "updatedAt": "2026-12-10T17:45:00.000Z"
+    },
+    {
+      "id": "A3x_XAhHqbU",
+      "title": "string",
+      "description": "string",
+      "code": "string",
+      "language": "string",
+      "isFavorite": true,
+      "tags": [
+        "string"
+      ],
+      "createdAt": "2026-12-18T11:43:27.728Z",
+      "updatedAt": "2026-12-18T11:43:27.728Z"
+    },
+    {
+      "id": "HbrpV4XXR-I",
+      "title": "string",
+      "description": "string",
+      "code": "string",
+      "language": "string",
+      "isFavorite": true,
+      "tags": [
+        "string"
+      ],
+      "createdAt": "2026-12-18T11:47:10.259Z",
+      "updatedAt": "2026-12-18T11:47:10.259Z"
+    },
+    {
+      "id": "AyVrbDfOGEo",
+      "title": "string",
+      "description": "string",
+      "code": "string",
+      "language": "string",
+      "isFavorite": true,
+      "tags": [
+        "string"
+      ],
+      "createdAt": "2026-12-18T11:47:12.439Z",
+      "updatedAt": "2026-12-18T11:47:12.439Z"
+    },
+    {
+      "id": "3tTSacrvO8U",
+      "title": "string",
+      "description": "string",
+      "code": "string",
+      "language": "string",
+      "isFavorite": true,
+      "tags": [
+        "string"
+      ],
+      "createdAt": "2026-12-18T11:47:13.059Z",
+      "updatedAt": "2026-12-18T11:47:13.059Z"
+    },
+    {
+      "id": "uu9QZco7oQk",
+      "title": "string",
+      "description": "string",
+      "code": "string",
+      "language": "string",
+      "isFavorite": true,
+      "tags": [
+        "string"
+      ],
+      "createdAt": "2026-12-18T11:47:13.395Z",
+      "updatedAt": "2026-12-18T11:47:13.395Z"
+    },
+    {
+      "id": "7sOjpMzevhY",
+      "title": "string",
+      "description": "string",
+      "code": "string",
+      "language": "string",
+      "isFavorite": true,
+      "tags": [
+        "string"
+      ],
+      "createdAt": "2026-12-18T11:47:13.589Z",
+      "updatedAt": "2026-12-18T11:47:13.589Z"
+    },
+    {
+      "id": "aGdbJtK9COc",
+      "title": "string",
+      "description": "string",
+      "code": "string",
+      "language": "string",
+      "isFavorite": true,
+      "tags": [
+        "string"
+      ],
+      "createdAt": "2026-12-18T11:47:13.744Z",
+      "updatedAt": "2026-12-18T11:47:13.744Z"
+    },
+    {
+      "id": "4bVzKM4l0e8",
+      "title": "string",
+      "description": "string",
+      "code": "string",
+      "language": "string",
+      "isFavorite": true,
+      "tags": [
+        "string"
+      ],
+      "createdAt": "2026-12-18T11:47:14.086Z",
+      "updatedAt": "2026-12-18T11:47:14.086Z"
+    },
+    {
+      "id": "JvxcYzkMcJg",
+      "title": "string",
+      "description": "string",
+      "code": "string",
+      "language": "string",
+      "isFavorite": true,
+      "tags": [
+        "string"
+      ],
+      "createdAt": "2026-12-18T11:47:14.286Z",
+      "updatedAt": "2026-12-18T11:47:14.286Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
