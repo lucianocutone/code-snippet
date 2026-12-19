@@ -1,0 +1,57 @@
+<mat-toolbar color="primary" class="toolbar">
+  <button
+    mat-icon-button
+    type="button"
+    (click)="toggle()"
+    [attr.aria-label]="'nav.menu' | translate"
+  >
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="title">{{ 'app.title' | translate }}</span>
+  <span class="spacer"></span>
+
+  <button
+    mat-button
+    type="button"
+    [matMenuTriggerFor]="langMenu"
+    [attr.aria-label]="'nav.language' | translate"
+  >
+    <mat-icon>translate</mat-icon>
+    <span class="lang-label">{{ lang.current().toUpperCase() }}</span>
+  </button>
+  <mat-menu #langMenu="matMenu">
+    @for (l of languages; track l) {
+      <button mat-menu-item type="button" (click)="lang.use(l)">
+        {{ 'lang.' + l | translate }}
+      </button>
+    }
+  </mat-menu>
+
+  <button mat-button type="button" (click)="auth.logout()">
+    <mat-icon>logout</mat-icon>
+    <span class="logout-label">{{ 'nav.logout' | translate }}</span>
+  </button>
+</mat-toolbar>
+
+<mat-sidenav-container class="container">
+  <mat-sidenav [mode]="mode()" [opened]="isOpen()" class="sidenav">
+    <mat-nav-list>
+      <a
+        mat-list-item
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeIfCompact()"
+      >
+        <mat-icon matListItemIcon>code</mat-icon>
+        <span matListItemTitle>{{ 'nav.snippets' | translate }}</span>
+      </a>
+    </mat-nav-list>
+    @if (auth.user(); as user) {
+      <div class="user">{{ user.displayName || user.username }}</div>
+    }
+  </mat-sidenav>
+  <mat-sidenav-content class="content">
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>

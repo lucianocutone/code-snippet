@@ -77,7 +77,21 @@ Paths below are relative to `frontend/react/`. The current API client targets th
 
 ### Angular (`frontend/angular/`)
 
-- A separate application is planned here. No Angular commands or implementation conventions are defined yet.
+Paths relative to `frontend/angular/`. Angular 22 requires Node ≥ 22.22.3 or ≥ 24.15 (`.nvmrc` pins 24). It targets the Spring Boot backend.
+
+```bash
+npm start              # http://localhost:4200, /v1 proxied to http://localhost:8080 (proxy.conf.json)
+npm run build:dev      # also build:qa, build:prod (output in dist/)
+npm run lint
+npm run format:check   # npm run format to fix
+npm test               # Vitest via ng test
+```
+
+- Standalone components, signals and zoneless; routes lazy-loaded with `loadComponent`. Layout: `core/` (auth, API services, models, i18n), `layout/` (responsive shell), `features/`, `shared/`.
+- Environments: `src/environments/environment.{dev,qa,prod}.ts` replace `environment.ts` via `fileReplacements` in `angular.json`; the `Environment` type lives in `environment.model.ts`. Dev uses an empty `apiUrl` (same origin, through the proxy) because only `SnippetController` has CORS; QA and prod URLs are placeholders.
+- `core/auth/auth.interceptor.ts` adds the Bearer token and logs out on 401, except for `/auth/login`. List and create URLs keep the trailing slash required by the backend.
+- The backend has no server-side filters: search, tag and favorites filters are applied client-side in `snippet-list.ts`.
+- i18n uses `@ngx-translate`; files in `public/assets/i18n/{it,en}.json`, Italian default, English fallback.
 
 ## Conventions
 

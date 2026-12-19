@@ -1,0 +1,52 @@
+{
+  "app": { "title": "DevVault" },
+  "nav": {
+    "snippets": "Snippet",
+    "favorites": "Preferiti",
+    "logout": "Esci",
+    "menu": "Menu",
+    "language": "Lingua"
+  },
+  "lang": { "it": "Italiano", "en": "Inglese" },
+  "login": {
+    "title": "Accedi a DevVault",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Accedi",
+    "required": "Campo obbligatorio",
+    "invalid": "Credenziali non valide",
+    "error": "Impossibile contattare il server"
+  },
+  "snippets": {
+    "title": "I miei snippet",
+    "new": "Nuovo snippet",
+    "search": "Cerca",
+    "tag": "Tag",
+    "allTags": "Tutti i tag",
+    "onlyFavorites": "Solo preferiti",
+    "empty": "Nessuno snippet trovato",
+    "loadError": "Errore nel caricamento degli snippet",
+    "saved": "Snippet salvato",
+    "deleted": "Snippet eliminato",
+    "saveError": "Errore nel salvataggio",
+    "deleteError": "Errore nell'eliminazione",
+    "copy": "Copia codice",
+    "copied": "Codice copiato",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "favorite": "Preferito",
+    "form": {
+      "createTitle": "Nuovo snippet",
+      "editTitle": "Modifica snippet",
+      "title": "Titolo",
+      "description": "Descrizione",
+      "language": "Linguaggio",
+      "code": "Codice",
+      "tags": "Tag (separati da virgola)",
+      "favorite": "Preferito",
+      "required": "Campo obbligatorio"
+    },
+    "confirmDelete": "Eliminare lo snippet \"{{title}}\"?"
+  },
+  "common": { "cancel": "Annulla", "save": "Salva", "confirm": "Conferma" }
+}

@@ -1,0 +1,67 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  h1 {
+    font: var(--mat-sys-headline-small);
+    margin: 0;
+  }
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+
+  .search {
+    flex: 1 1 240px;
+  }
+
+  .tag {
+    flex: 0 1 200px;
+  }
+}
+
+// Una colonna su smartphone, più colonne su tablet e desktop.
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+
+.code {
+  background: var(--mat-sys-surface-container);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 8px 0;
+  max-height: 200px;
+  overflow: auto;
+  font-size: 0.85rem;
+}
+
+.description {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.fav {
+  color: var(--mat-sys-tertiary);
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+mat-card-actions {
+  display: flex;
+}

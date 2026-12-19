@@ -1,0 +1,52 @@
+{
+  "app": { "title": "DevVault" },
+  "nav": {
+    "snippets": "Snippets",
+    "favorites": "Favorites",
+    "logout": "Log out",
+    "menu": "Menu",
+    "language": "Language"
+  },
+  "lang": { "it": "Italian", "en": "English" },
+  "login": {
+    "title": "Sign in to DevVault",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "required": "Required field",
+    "invalid": "Invalid credentials",
+    "error": "Unable to reach the server"
+  },
+  "snippets": {
+    "title": "My snippets",
+    "new": "New snippet",
+    "search": "Search",
+    "tag": "Tag",
+    "allTags": "All tags",
+    "onlyFavorites": "Favorites only",
+    "empty": "No snippets found",
+    "loadError": "Error loading snippets",
+    "saved": "Snippet saved",
+    "deleted": "Snippet deleted",
+    "saveError": "Error saving snippet",
+    "deleteError": "Error deleting snippet",
+    "copy": "Copy code",
+    "copied": "Code copied",
+    "edit": "Edit",
+    "delete": "Delete",
+    "favorite": "Favorite",
+    "form": {
+      "createTitle": "New snippet",
+      "editTitle": "Edit snippet",
+      "title": "Title",
+      "description": "Description",
+      "language": "Language",
+      "code": "Code",
+      "tags": "Tags (comma separated)",
+      "favorite": "Favorite",
+      "required": "Required field"
+    },
+    "confirmDelete": "Delete snippet \"{{title}}\"?"
+  },
+  "common": { "cancel": "Cancel", "save": "Save", "confirm": "Confirm" }
+}

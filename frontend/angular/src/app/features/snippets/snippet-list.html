@@ -1,0 +1,97 @@
+<div class="header">
+  <h1>{{ 'snippets.title' | translate }}</h1>
+  <button mat-flat-button type="button" (click)="create()">
+    <mat-icon>add</mat-icon>
+    {{ 'snippets.new' | translate }}
+  </button>
+</div>
+
+<div class="filters">
+  <mat-form-field class="search">
+    <mat-label>{{ 'snippets.search' | translate }}</mat-label>
+    <input matInput [ngModel]="search()" (ngModelChange)="search.set($event)" />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+  <mat-form-field class="tag">
+    <mat-label>{{ 'snippets.tag' | translate }}</mat-label>
+    <mat-select [value]="tag()" (valueChange)="tag.set($event)">
+      <mat-option value="">{{ 'snippets.allTags' | translate }}</mat-option>
+      @for (t of tags(); track t) {
+        <mat-option [value]="t">{{ t }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <mat-slide-toggle [checked]="onlyFavorites()" (change)="onlyFavorites.set($event.checked)">
+    {{ 'snippets.onlyFavorites' | translate }}
+  </mat-slide-toggle>
+</div>
+
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+<div class="grid">
+  @for (s of filtered(); track s.id) {
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>{{ s.title }}</mat-card-title>
+        <mat-card-subtitle>{{ s.language }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        @if (s.description) {
+          <p class="description">{{ s.description }}</p>
+        }
+        <pre class="code"><code>{{ s.code }}</code></pre>
+        <mat-chip-set>
+          @for (t of s.tags; track t) {
+            <mat-chip>{{ t }}</mat-chip>
+          }
+        </mat-chip-set>
+      </mat-card-content>
+      <mat-card-actions>
+        <button
+          mat-icon-button
+          type="button"
+          (click)="toggleFavorite(s)"
+          [attr.aria-label]="'snippets.favorite' | translate"
+          [attr.aria-pressed]="s.isFavorite"
+        >
+          <mat-icon
+            [class.fav]="s.isFavorite"
+            [fontSet]="s.isFavorite ? 'material-icons' : 'material-symbols-outlined'"
+            >{{ s.isFavorite ? 'star' : 'star_border' }}</mat-icon
+          >
+        </button>
+        <button
+          mat-icon-button
+          type="button"
+          (click)="copy(s)"
+          [attr.aria-label]="'snippets.copy' | translate"
+        >
+          <mat-icon>content_copy</mat-icon>
+        </button>
+        <span class="spacer"></span>
+        <button
+          mat-icon-button
+          type="button"
+          (click)="edit(s)"
+          [attr.aria-label]="'snippets.edit' | translate"
+        >
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          type="button"
+          (click)="remove(s)"
+          [attr.aria-label]="'snippets.delete' | translate"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  } @empty {
+    @if (!loading()) {
+      <p class="empty">{{ 'snippets.empty' | translate }}</p>
+    }
+  }
+</div>

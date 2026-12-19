@@ -1,0 +1,49 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.toolbar {
+  flex: none;
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  margin-left: 8px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.container {
+  flex: 1;
+}
+
+.sidenav {
+  width: 240px;
+}
+
+.content {
+  padding: 16px;
+}
+
+.user {
+  padding: 16px;
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-label-large);
+}
+
+// Su schermi stretti restano solo le icone nella toolbar.
+@media (max-width: 599.98px) {
+  .lang-label,
+  .logout-label {
+    display: none;
+  }
+
+  .content {
+    padding: 8px;
+  }
+}
