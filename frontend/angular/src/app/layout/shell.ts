@@ -12,6 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { map } from 'rxjs';
 import { AuthService } from '../core/auth/auth.service';
 import { LANGUAGES, LanguageService } from '../core/i18n/language.service';
+import { ThemeService } from '../core/theme/theme.service';
 
 @Component({
   selector: 'app-shell',
@@ -34,6 +35,7 @@ import { LANGUAGES, LanguageService } from '../core/i18n/language.service';
 export class Shell {
   protected readonly auth = inject(AuthService);
   protected readonly lang = inject(LanguageService);
+  protected readonly theme = inject(ThemeService);
   protected readonly languages = LANGUAGES;
 
   private readonly sidenav = viewChild.required(MatSidenav);

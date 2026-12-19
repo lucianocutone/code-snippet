@@ -4,6 +4,8 @@
     "snippets": "Snippets",
     "favorites": "Favorites",
     "logout": "Log out",
+    "lightTheme": "Light theme",
+    "darkTheme": "Dark theme",
     "menu": "Menu",
     "language": "Language"
   },

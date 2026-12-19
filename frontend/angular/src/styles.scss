@@ -7,6 +7,9 @@
 
 html {
   height: 100%;
+  // Tema chiaro di default; lo scuro si attiva con data-theme="dark" (vedi ThemeService).
+  // mat.theme() usa light-dark(), quindi basta cambiare color-scheme.
+  color-scheme: light;
   @include mat.theme(
     (
       color: (
@@ -20,11 +23,6 @@ html {
 }
 
 body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light;
-
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
@@ -37,3 +35,7 @@ body {
   height: 100%;
 }
 /* You can add global styles to this file, and also import other style files */
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}

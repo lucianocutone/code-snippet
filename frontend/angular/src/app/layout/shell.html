@@ -27,6 +27,15 @@
     }
   </mat-menu>
 
+  <button
+    mat-icon-button
+    type="button"
+    (click)="theme.toggle()"
+    [attr.aria-label]="(theme.isDark() ? 'nav.lightTheme' : 'nav.darkTheme') | translate"
+  >
+    <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+
   <button mat-button type="button" (click)="auth.logout()">
     <mat-icon>logout</mat-icon>
     <span class="logout-label">{{ 'nav.logout' | translate }}</span>
