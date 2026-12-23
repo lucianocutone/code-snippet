@@ -2,8 +2,19 @@ package biz.ideasoftware.devvault.models;
 
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "snippets")
 public class Snippet {
-    String id;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    Long id;
     String title;
     String description;
     String code;
@@ -14,10 +25,11 @@ public class Snippet {
     String[] tags;
 
     // Necessario a Jackson per deserializzare le risposte di json-server
-    public Snippet() {}
+    public Snippet() {
+    }
 
     public Snippet(
-            String id,
+            Long id,
             String title,
             String description,
             String code,
@@ -35,11 +47,11 @@ public class Snippet {
         this.updatedAt = new Date();
     }
 
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
-    public String getId() {
+    public Long getId() {
         return id;
     }
 

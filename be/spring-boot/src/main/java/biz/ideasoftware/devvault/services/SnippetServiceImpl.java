@@ -1,20 +1,23 @@
 package biz.ideasoftware.devvault.services;
 
-import biz.ideasoftware.devvault.interfaces.SnipperDao;
-import biz.ideasoftware.devvault.interfaces.SnippetInterface;
-import biz.ideasoftware.devvault.models.Snippet;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
+
+import biz.ideasoftware.devvault.interfaces.SnipperDao;
+import biz.ideasoftware.devvault.interfaces.SnippetInterface;
+import biz.ideasoftware.devvault.models.Snippet;
 
 @Service
 public class SnippetServiceImpl implements SnippetInterface {
 
     private final SnipperDao snipperDao;
 
-    public SnippetServiceImpl(SnipperDao snipperDao) {
+    public SnippetServiceImpl(@Qualifier("snippetRestImpl") SnipperDao snipperDao) {
         this.snipperDao = snipperDao;
     }
 

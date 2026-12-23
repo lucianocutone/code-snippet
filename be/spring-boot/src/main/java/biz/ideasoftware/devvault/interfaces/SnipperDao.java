@@ -1,7 +1,8 @@
 package biz.ideasoftware.devvault.interfaces;
 
-import biz.ideasoftware.devvault.models.Snippet;
 import java.util.List;
+
+import biz.ideasoftware.devvault.models.Snippet;
 
 public interface SnipperDao {
 

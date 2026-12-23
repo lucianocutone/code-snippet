@@ -6,14 +6,14 @@
       "description": "Ritarda l'esecuzione di una funzione finché non smettono le chiamate ravvicinate.",
       "code": "function debounce(fn, delay = 300) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}",
       "language": "javascript",
-      "isFavorite": true,
+      "isFavorite": false,
       "tags": [
         "javascript",
         "utility",
         "performance"
       ],
-      "createdAt": "2026-12-01T09:00:00.000Z",
-      "updatedAt": "2026-12-01T09:00:00.000Z"
+      "createdAt": "2026-12-20T11:26:05.746Z",
+      "updatedAt": "2026-12-20T11:26:05.746Z"
     },
     {
       "id": "2",
@@ -111,14 +111,14 @@
       "description": "Custom hook React che sincronizza lo stato con localStorage.",
       "code": "function useLocalStorage(key, initial) {\n  const [value, setValue] = useState(() => {\n    const stored = localStorage.getItem(key);\n    return stored ? JSON.parse(stored) : initial;\n  });\n\n  useEffect(() => {\n    localStorage.setItem(key, JSON.stringify(value));\n  }, [key, value]);\n\n  return [value, setValue];\n}",
       "language": "javascript",
-      "isFavorite": true,
+      "isFavorite": false,
       "tags": [
         "react",
         "hooks",
         "storage"
       ],
-      "createdAt": "2026-12-08T12:00:00.000Z",
-      "updatedAt": "2026-12-08T12:00:00.000Z"
+      "createdAt": "2026-12-20T11:27:12.708Z",
+      "updatedAt": "2026-12-20T11:27:12.708Z"
     },
     {
       "id": "9",
@@ -148,123 +148,6 @@
       ],
       "createdAt": "2026-12-10T17:45:00.000Z",
       "updatedAt": "2026-12-10T17:45:00.000Z"
-    },
-    {
-      "id": "A3x_XAhHqbU",
-      "title": "string",
-      "description": "string",
-      "code": "string",
-      "language": "string",
-      "isFavorite": true,
-      "tags": [
-        "string"
-      ],
-      "createdAt": "2026-12-18T11:43:27.728Z",
-      "updatedAt": "2026-12-18T11:43:27.728Z"
-    },
-    {
-      "id": "HbrpV4XXR-I",
-      "title": "string",
-      "description": "string",
-      "code": "string",
-      "language": "string",
-      "isFavorite": true,
-      "tags": [
-        "string"
-      ],
-      "createdAt": "2026-12-18T11:47:10.259Z",
-      "updatedAt": "2026-12-18T11:47:10.259Z"
-    },
-    {
-      "id": "AyVrbDfOGEo",
-      "title": "string",
-      "description": "string",
-      "code": "string",
-      "language": "string",
-      "isFavorite": true,
-      "tags": [
-        "string"
-      ],
-      "createdAt": "2026-12-18T11:47:12.439Z",
-      "updatedAt": "2026-12-18T11:47:12.439Z"
-    },
-    {
-      "id": "3tTSacrvO8U",
-      "title": "string",
-      "description": "string",
-      "code": "string",
-      "language": "string",
-      "isFavorite": true,
-      "tags": [
-        "string"
-      ],
-      "createdAt": "2026-12-18T11:47:13.059Z",
-      "updatedAt": "2026-12-18T11:47:13.059Z"
-    },
-    {
-      "id": "uu9QZco7oQk",
-      "title": "string",
-      "description": "string",
-      "code": "string",
-      "language": "string",
-      "isFavorite": true,
-      "tags": [
-        "string"
-      ],
-      "createdAt": "2026-12-18T11:47:13.395Z",
-      "updatedAt": "2026-12-18T11:47:13.395Z"
-    },
-    {
-      "id": "7sOjpMzevhY",
-      "title": "string",
-      "description": "string",
-      "code": "string",
-      "language": "string",
-      "isFavorite": true,
-      "tags": [
-        "string"
-      ],
-      "createdAt": "2026-12-18T11:47:13.589Z",
-      "updatedAt": "2026-12-18T11:47:13.589Z"
-    },
-    {
-      "id": "aGdbJtK9COc",
-      "title": "string",
-      "description": "string",
-      "code": "string",
-      "language": "string",
-      "isFavorite": true,
-      "tags": [
-        "string"
-      ],
-      "createdAt": "2026-12-18T11:47:13.744Z",
-      "updatedAt": "2026-12-18T11:47:13.744Z"
-    },
-    {
-      "id": "4bVzKM4l0e8",
-      "title": "string",
-      "description": "string",
-      "code": "string",
-      "language": "string",
-      "isFavorite": true,
-      "tags": [
-        "string"
-      ],
-      "createdAt": "2026-12-18T11:47:14.086Z",
-      "updatedAt": "2026-12-18T11:47:14.086Z"
-    },
-    {
-      "id": "JvxcYzkMcJg",
-      "title": "string",
-      "description": "string",
-      "code": "string",
-      "language": "string",
-      "isFavorite": true,
-      "tags": [
-        "string"
-      ],
-      "createdAt": "2026-12-18T11:47:14.286Z",
-      "updatedAt": "2026-12-18T11:47:14.286Z"
     }
   ],
   "users": [
